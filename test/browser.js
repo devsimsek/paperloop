@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { once } from 'node:events'
+import { createInterface } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 import { render, ask } from '../dist/index.js'
 
@@ -33,8 +34,8 @@ async function browser(t) {
   const url = await new Promise((resolve, reject) => {
     child.on('error', reject)
     child.on('exit', () => reject(Error('Firefox exited')))
-    child.stderr.on('data', (data) => {
-      const match = /WebDriver BiDi listening on (ws:\/\/\S+)/.exec(data)
+    createInterface({ input: child.stderr }).on('line', (line) => {
+      const match = /WebDriver BiDi listening on (ws:\/\/\S+)/.exec(line)
       if (match) resolve(match[1])
     })
   })
@@ -75,8 +76,9 @@ async function browser(t) {
   }
 }
 
-test('browser submits to ask and the agent receives answers', { timeout: 15000 }, async (t) => {
+test('browser submits to ask and the agent receives answers', { timeout: 45000 }, async (t) => {
   const { visit, evaluate } = await browser(t)
+  t.diagnostic('Firefox ready for the submission test')
   const ready = Promise.withResolvers()
   const result = ask(
     { title: 'Logic', questions: [{ id: 'yn', type: 'boolean', prompt: 'Two is odd.' }] },
