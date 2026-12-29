@@ -2,6 +2,8 @@
 
 Turn a set of questions into an offline worksheet. Answer in your browser and send JSON back to a tutor, coding agent or shell script.
 
+**Benchmark project:** GPT-6.3 Astra implemented Paperloop in OpenCode as an end-to-end software development benchmark.
+
 ## Try it locally
 
 Use Node.js 22 or later. From a source checkout with the dependencies in `package.json` available:
