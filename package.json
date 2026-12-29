@@ -1,0 +1,29 @@
+{
+  "name": "paperloop",
+  "author": "devsimsek",
+  "version": "0.1.0",
+  "description": "Offline interactive worksheets for humans and AI agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "paperloop": "dist/cli.js" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./schema.json": "./schema.json"
+  },
+  "files": ["dist", "assets", "schema.json", "examples", "skills"],
+  "scripts": {
+    "build": "tsc && node scripts/assets.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:browser": "npm run build && node --test test/browser.js",
+    "prepack": "npm run build"
+  },
+  "publishConfig": { "access": "public" },
+  "dependencies": { "yaml": "^2.9.1" },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "~5.9.3",
+    "katex": "0.16.45",
+    "mermaid": "11.15.0"
+  }
+}
