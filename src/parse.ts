@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 import { parse as yaml } from 'yaml'
 import { validate, type Worksheet } from './model.js'
 

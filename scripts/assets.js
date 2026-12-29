@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 import { chmodSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

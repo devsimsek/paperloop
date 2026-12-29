@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 'use strict'
 const sheet = JSON.parse(document.querySelector('#sheet').textContent)
 const settings = sheet.settings || {}

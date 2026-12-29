@@ -1,5 +1,6 @@
 {
   "name": "paperloop",
+  "author": "devsimsek",
   "version": "0.1.0",
   "description": "Offline interactive worksheets for humans and AI agents",
   "license": "MIT",

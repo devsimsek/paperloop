@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 export interface Question {
   id: string
   prompt: string

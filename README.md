@@ -6,19 +6,19 @@ Turn a set of questions into an offline worksheet. Answer in your browser and se
 
 I didn't write any of the code in Paperloop. GPT-6.3 Astra wrote all of it in OpenCode. I'm reviewing the code to see how well Astra can build a project from scratch.
 
-## Try it locally
+## Run with npx
 
-Use Node.js 22 or later. From a source checkout with the dependencies in `package.json` available:
+You need Node.js 22 or later. You can run Paperloop without a global install. Until I publish the package to npm, run these commands from the repository root with the project dependencies available.
 
 ```sh
 npm run build
-node dist/cli.js demo
-node dist/cli.js examples/math.md --open
-node dist/cli.js examples/programming.yaml --open
-node dist/cli.js --stdin --wait < examples/interview.json > answers.json
+npx paperloop demo
+npx paperloop examples/math.md --open
+npx paperloop examples/programming.yaml --open
+npx paperloop --stdin --wait < examples/interview.json > answers.json
 ```
 
-After npm publication, use `npx paperloop` in place of `node dist/cli.js`. The first npm download needs network access. The worksheet itself works offline.
+After publication, you can run `npx paperloop questions.json --open` from any directory. You need network access for the first download. You can complete the worksheet offline.
 
 ## Choose a workflow
 
@@ -135,4 +135,6 @@ const result = await ask(sheet, { timeoutMs: 900_000 })
 
 Use `npm test` for CLI and API tests. `npm run test:browser` drives a local Firefox through WebDriver BiDi with a disposable profile. Set `FIREFOX` to its executable path if needed. `npm pack --dry-run` checks package contents. The build prepares renderer fragments for npm so consumers need only `yaml` at runtime.
 
-MIT. See [LICENSE](LICENSE). The renderer fragments include their licence notices.
+## Licence
+
+Copyright (C) 2026 devsimsek. See the [MIT licence](LICENSE). The renderer fragments include their licence notices.

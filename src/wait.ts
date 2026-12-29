@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'

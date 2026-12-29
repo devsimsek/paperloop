@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Copyright (C) 2026 devsimsek
+
 import { parseArgs } from 'node:util'
 import { readFile, writeFile, mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -45,7 +47,9 @@ async function main() {
   --theme NAME        academic, minimal, terminal
   --timer 30m         Submit when time expires
   --exam              Omit hints and answer keys
-  init | demo | validate [file] | schema | skill | --version`)
+  init | demo | validate [file] | schema | skill | --version
+
+Copyright (C) 2026 devsimsek`)
   const command = args[0]
   if (command === 'schema' || command === 'skill')
     return process.stdout.write(

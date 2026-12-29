@@ -1,3 +1,5 @@
+// Copyright (C) 2026 devsimsek
+
 import { readFileSync } from 'node:fs'
 import { validate, type Worksheet } from './model.js'
 
