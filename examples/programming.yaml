@@ -1,0 +1,21 @@
+title: A queue under load
+description: |
+  Follow one job through this system.
+  ```mermaid
+  flowchart LR
+    API --> Queue --> Worker --> Database
+  ```
+settings:
+  theme: terminal
+questions:
+  - id: retry
+    type: textarea
+    prompt: The worker stops after writing a row but before acknowledging the job. What happens on retry?
+  - id: code
+    type: code
+    prompt: Write pseudocode for a worker that handles duplicate deliveries.
+  - id: data
+    type: multiple
+    prompt: Which operations preserve the final value when repeated?
+    options: [Set x to 3, Increment x, Set x to 0]
+    answerKey: [Set x to 3, Set x to 0]

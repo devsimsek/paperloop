@@ -1,0 +1,18 @@
+{
+  "title": "System design interview",
+  "settings": { "theme": "minimal", "drafts": false },
+  "questions": [
+    {
+      "id": "constraints",
+      "type": "textarea",
+      "prompt": "Design a booking service for a small theatre. Which constraints would you clarify first?"
+    },
+    {
+      "id": "seats",
+      "type": "choice",
+      "prompt": "Two people request the last seat. How would you prevent a double booking?",
+      "options": ["Unique constraint", "Row lock", "Another approach"],
+      "explanation": true
+    }
+  ]
+}

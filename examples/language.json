@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "German B1.1",
+  "description": "Conjugate sein and haben, then put the sentence in order.",
+  "language": "en",
+  "settings": { "confidence": true },
+  "questions": [
+    {
+      "id": "translate",
+      "type": "text",
+      "prompt": "Translate: You guys are tired.",
+      "hint": "Address a group of friends.",
+      "tags": ["sein", "conjugation"],
+      "explanation": true
+    },
+    {
+      "id": "verb",
+      "type": "choice",
+      "prompt": "Ihr ___ Hunger.",
+      "options": ["habe", "hat", "habt", "haben"],
+      "answerKey": "habt"
+    },
+    {
+      "id": "order",
+      "type": "ordering",
+      "prompt": "Build a statement that starts with Wir.",
+      "options": ["heute", "Wir", "Zeit.", "haben"],
+      "answerKey": ["Wir", "haben", "heute", "Zeit."]
+    }
+  ]
+}
