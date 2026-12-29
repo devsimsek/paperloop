@@ -2,7 +2,9 @@
 
 Turn a set of questions into an offline worksheet. Answer in your browser and send JSON back to a tutor, coding agent or shell script.
 
-**Benchmark project:** GPT-6.3 Astra implemented Paperloop in OpenCode as an end-to-end software development benchmark.
+## AI disclaimer
+
+I didn't write any of the code in Paperloop. GPT-6.3 Astra wrote all of it in OpenCode. I'm reviewing the code to see how well Astra can build a project from scratch.
 
 ## Try it locally
 
