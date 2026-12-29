@@ -8,26 +8,25 @@ I didn't write any of the code in Paperloop. GPT-6.3 Astra wrote all of it in Op
 
 ## Run with npx
 
-You need Node.js 22 or later. You can run Paperloop without a global install. Until I publish the package to npm, run these commands from the repository root with the project dependencies available.
+Use Node.js 22 or later. You can run Paperloop without a global install.
 
 ```sh
-npm run build
-npx paperloop demo
-npx paperloop examples/math.md --open
-npx paperloop examples/programming.yaml --open
-npx paperloop --stdin --wait < examples/interview.json > answers.json
+npx @devsimsek/paperloop demo
+npx @devsimsek/paperloop init
+npx @devsimsek/paperloop questions.json --open
+npx @devsimsek/paperloop --stdin --wait < questions.json > answers.json
 ```
 
-After publication, you can run `npx paperloop questions.json --open` from any directory. You need network access for the first download. You can complete the worksheet offline.
+You need network access for the first download. You can complete the worksheet offline. If you have the `paperloop` executable on your PATH, use it in place of `npx @devsimsek/paperloop`.
 
 ## Choose a workflow
 
-**File:** `paperloop questions.json --open` creates an HTML file in a fresh temporary directory and prints its URL on stderr. Use `-o exam.html` to keep it at a specific path. Paperloop refuses to overwrite an existing file. Open the file again or send it to someone else. After submission, choose **Copy JSON** or **Download JSON**. If the browser denies clipboard access, press Ctrl+C or Command+C to copy the selected text.
+**File:** `npx @devsimsek/paperloop questions.json --open` creates an HTML file in a fresh temporary directory and prints its URL on stderr. Use `-o exam.html` to keep it at a specific path. Paperloop refuses to overwrite an existing file. Open the file again or send it to someone else. After submission, choose **Copy JSON** or **Download JSON**. If the browser denies clipboard access, press Ctrl+C or Command+C to copy the selected text.
 
 **Agent:** Pipe a worksheet to `--wait`. Paperloop opens a browser, waits for one submission, writes one JSON object to stdout and exits.
 
 ```sh
-paperloop --stdin --wait <<'JSON'
+npx @devsimsek/paperloop --stdin --wait <<'JSON'
 {
   "title": "Design review",
   "questions": [
@@ -44,11 +43,11 @@ Paperloop binds a temporary listener to `127.0.0.1` on a random port. Keep the o
 
 | Command or flag | Purpose |
 | --- | --- |
-| `paperloop init` | Write `questions.json` in the current directory |
-| `paperloop demo` | Open the German practice sheet |
-| `paperloop validate file.yaml` | Check input without generating HTML |
-| `paperloop schema` | Print the draft 2020-12 JSON Schema |
-| `paperloop skill` | Print the [agent instructions](skills/paperloop/SKILL.md) |
+| `npx @devsimsek/paperloop init` | Write `questions.json` in the current directory |
+| `npx @devsimsek/paperloop demo` | Open the German practice sheet |
+| `npx @devsimsek/paperloop validate file.yaml` | Check input without generating HTML |
+| `npx @devsimsek/paperloop schema` | Print the draft 2020-12 JSON Schema |
+| `npx @devsimsek/paperloop skill` | Print the [agent instructions](skills/paperloop/SKILL.md) |
 | `--stdin` | Read a pipe through EOF |
 | `--open` | Launch the default browser |
 | `-o`, `--output FILE` | Choose a new output file in document mode |
@@ -122,14 +121,14 @@ Rows can include `tags`, `confidence` and `correct`. Empty answers use `null`. P
 
 ```ts
 import { readFileSync } from 'node:fs'
-import { parse, render, ask } from 'paperloop'
+import { parse, render, ask } from '@devsimsek/paperloop'
 
 const sheet = parse(readFileSync('questions.json', 'utf8'))
 const html = render(sheet)
 const result = await ask(sheet, { timeoutMs: 900_000 })
 ```
 
-`validate(value)` asserts `Worksheet` or throws. `parse(source, format?)` supports `auto`, `json`, `yaml` and `md`. `ask` accepts `signal`, `timeoutMs`, `open` and `onReady(url)`. Use `open: false` with `onReady` for custom launchers. Import the schema as `paperloop/schema.json`. The CLI also checks cross-field rules such as unique IDs and possible answer keys.
+`validate(value)` asserts `Worksheet` or throws. `parse(source, format?)` supports `auto`, `json`, `yaml` and `md`. `ask` accepts `signal`, `timeoutMs`, `open` and `onReady(url)`. Use `open: false` with `onReady` for custom launchers. Import the schema as `@devsimsek/paperloop/schema.json`. The CLI also checks cross-field rules such as unique IDs and possible answer keys.
 
 ## Development
 
